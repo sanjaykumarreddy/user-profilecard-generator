@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <span class="eyebrow">PROFILE BUILDER</span>
+            <h1>Create Your Profile Card</h1>
+            <p>Enter your details and generate a profile card.</p>
+        </header>
+
+        <section class="layout">
+            <form id="profileForm" class="form-card" novalidate>
+                <h2>Your details</h2>
+
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <div class="label-row">
+                        <label for="bio">Bio</label>
+                        <span id="bioCounter">0 / 300</span>
+                    </div>
+                    <textarea
+                        id="bio"
+                        name="bio"
+                        rows="4"
+                        maxlength="300"
+                        placeholder="Write a short introduction about yourself..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="imageUrl">Profile image URL</label>
+                    <input
+                        type="url"
+                        id="imageUrl"
+                        name="imageUrl"
+                        placeholder="https://example.com/photo.jpg"
+                        required
+                    >
+                    <small>Paste a direct image address or a Google Drive share link—not a Google search URL.</small>
+                </div>
+
+                <button type="submit" id="submitButton">Generate profile</button>
+                <p id="message" class="message" role="alert" aria-live="polite"></p>
+            </form>
+
+            <section class="preview-panel" aria-labelledby="previewTitle">
+                <div class="preview-heading">
+                    <span class="eyebrow">LIVE RESULT</span>
+                    <h2 id="previewTitle">Your profile</h2>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">✦</div>
+                    <h3>Your card will appear here</h3>
+                    <p>Fill in the form and select “Generate profile”.</p>
+                </div>
+
+                <article id="profileCard" class="profile-card" hidden>
+                    <img id="profileImage" class="profile-image" src="" alt="Profile picture">
+                    <div class="profile-details">
+                        <span class="profile-tag">PROFILE</span>
+                        <h3 id="profileName"></h3>
+                        <p id="profileBio"></p>
+                    </div>
+                </article>
+            </section>
+        </section>
+
+        <footer>Built with HTML, CSS, JavaScript and Python Flask</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
